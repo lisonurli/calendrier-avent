@@ -78,8 +78,9 @@ label.sp{margin-top:6px;font-weight:700;border-top:1px dashed #4a3a3255;padding-
 <div class="voile" id="voile"><div class="carte" id="carte"></div></div>
 <div class="voile" id="conf"><div class="carte" id="confc"></div></div>
 
-<!-- ===== À SUPPRIMER APRÈS VÉRIFICATION : tout ce <footer> + le bloc « MODE APERÇU » en bas du script ===== -->
+<!-- ===== MODE APERÇU & RÉINITIALISATION (mis en commentaire : décommente pour réactiver si besoin) =====
 <footer><button id="apercu">Mode aperçu</button><button id="reset">Réinitialiser les cases</button></footer>
+================================================================================================== -->
 
 <script>
 const NOEUD='<svg viewBox="0 0 100 100"><g fill="none" stroke="#8d5b52" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M50 24C44 12 28 6 18 12 10 18 16 28 28 26 38 24 46 22 50 24"/><path d="M49 26C47 40 36 44 38 56 40 66 31 66 32 76 33 84 40 84 38 90"/><g transform="translate(100 0) scale(-1 1)"><path d="M50 24C44 12 28 6 18 12 10 18 16 28 28 26 38 24 46 22 50 24"/><path d="M49 26C47 40 36 44 38 56 40 66 31 66 32 76 33 84 40 84 38 90"/></g><path d="M46 21C49 25 51 23 54 27M46 27C49 23 51 25 54 21"/></g></svg>';
@@ -267,9 +268,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){conf.classList.remo
  init();addEventListener('resize',init);requestAnimationFrame(tick)})();
 jourPassesOuverts();maj();
 
-/* ===== MODE APERÇU (à supprimer avec le <footer>) ===== */
+/* ===== MODE APERÇU & RÉINITIALISATION (mis en commentaire : décommente pour réactiver si besoin) =====
 $('apercu').onclick=e=>{apercu=!apercu;tmp=new Set();e.target.classList.toggle('on',apercu);e.target.textContent=apercu?'Quitter l’aperçu':'Mode aperçu';if(!apercu)jourPassesOuverts();maj()};
 $('reset').onclick=()=>{if(apercu)tmp=new Set();else{ouv=new Set();sauver();jourPassesOuverts()}maj()};
+================================================================================================== -->
 </script>
 </body>
 </html>
