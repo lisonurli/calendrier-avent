@@ -267,10 +267,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){conf.classList.remo
  init();addEventListener('resize',init);requestAnimationFrame(tick)})();
 jourPassesOuverts();maj();
 
-/* ===== MODE APERÇU & RÉINITIALISATION (mis en commentaire : décommente pour réactiver si besoin) =====
+/* ===== MODE APERÇU (à supprimer avec le <footer>) ===== */
 $('apercu').onclick=e=>{apercu=!apercu;tmp=new Set();e.target.classList.toggle('on',apercu);e.target.textContent=apercu?'Quitter l’aperçu':'Mode aperçu';if(!apercu)jourPassesOuverts();maj()};
 $('reset').onclick=()=>{if(apercu)tmp=new Set();else{ouv=new Set();sauver();jourPassesOuverts()}maj()};
-================================================================================================== -->
 </script>
 </body>
 </html>
