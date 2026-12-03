@@ -92,7 +92,7 @@ const ANNEE=2026, CLE='avent_2026_ouvertes', EMAIL='lisonurli21@gmail.com';
 const COULEURS=['#f2c7b8','#c9dcc4','#f4dc9a','#bcd4e6','#e6d3e8','#f7e3c0'];
 
 /* type: msg | photo | video | lien | bon
-   titre (optionnel), texte, src (photo/video, sinon photos/N.jpg ou videos/N.mp4), url + bouton (lien)
+   titre (optionnel), texte, src (photo/video, sinon photos/N.jpg ou vidéos/N.mp4), url + bouton (lien)
    bon : groupes:[{nom, options:["x" ou {l:"Bonbons",precise:true}], autre:true}], modeDate:"unique"|"multiple" */
 const JOURS={
 1:{type:"msg",texte:"Coucou mon chat,\n\nÀ défaut d'être avec toi et de pouvoir t'offrir des petits chocolats chaque jour, je t'ai fait ce petit calendrier de l'avent. On n'est peut-être pas sur quelque chose d'aussi génial que les chocolats, mais c'est toujours mieux que rien. :) \n\nN'essaie pas de tricher en ouvrant des cases en avance, ça ne fonctionnera tout simplement pas ;) (enfin je l'espère lol).\n\nBref, j'espère que ça pourra te faire plaisir et aussi te donner quelque chose to look forward to. \n\n J'ai hâte de te retrouver. Je t'aime fort <3"},
@@ -100,7 +100,7 @@ const JOURS={
 3:{type:"bon",titre:"Movie night",texte:"Une petite soirée film (ou série!) entre nous. À toi de choisir !",modeDate:"multiple",
  groupes:[{nom:"Le film",options:["The Half of It","Imagine Me & You","Ratatouille","Saving Face","Kyss Mig","Mademoiselle","Le Chat Potté","Shrek","Le Grinch","Les minions","Madagascar"],autre:true},
  {nom:"Les snacks",options:["Concombres","Carottes","Tomates cerises","Sauce yaourt","Popcorn","Pizza","Minis pizzas","Mozza sticks","Raisins","Frites de patates douces",{l:"Bonbons",precise:true},{l:"Chocolats",precise:true}],autre:true}]},
-4:{type:"video",src:"videos/4.mp4",texte:"« Hola muchachos! » - Camille Jacquet, 13 avril 2025"},
+4:{type:"video",src:"vidéos/4.mp4",texte:"« Hola muchachos! » - Camille Jacquet, 13 avril 2025"},
 9:{type:"bon",titre:"Repas date à l’appart",texte:"Je cuisine, tu choisis le menu.",modeDate:"multiple",
  groupes:[{nom:"Au menu",options:["Risotto safran","Lasagnes","Salade de chou","Soupe grilled cheese","Poulet frit","Gnocchis crème champignons & parmesan","Saumon laqué miel-soja & légumes rôtis"],autre:true}]},
 13:{type:"bon",titre:"Brunch",texte:"Un brunch à la maison, composé par toi.",modeDate:"multiple",
@@ -110,7 +110,7 @@ const JOURS={
 21:{type:"bon",titre:"Date",texte:"Une sortie rien que nous deux. (à compléter)",modeDate:"multiple",
  groupes:[{nom:"Idées",options:["Idée 1","Idée 2","Idée 3"],autre:true}]}
 };
-/* Cases à compléter : type de chaque jour (photo -> photos/N.jpg, video -> videos/N.mp4). Remplace le texte "(à écrire)". */
+/* Cases à compléter : type de chaque jour (photo -> photos/N.jpg, video -> vidéos/N.mp4). Remplace le texte "(à écrire)". */
 const PLAN={6:"photo",7:"msg",8:"video",10:"lien",11:"photo",12:"msg",14:"video",15:"photo",16:"lien",18:"msg",19:"photo",20:"video",22:"lien",23:"photo",24:"msg"};
 for(const n in PLAN)JOURS[n]=Object.assign({type:PLAN[n],texte:"(à écrire)"},PLAN[n]==="lien"?{url:"https://www.tiktok.com/",bouton:"Voir la vidéo"}:{});
 const ATTENTE={type:"msg",texte:"Cette case se prépare encore…\nUn peu de patience, il y a quelque chose de doux qui arrive."};
@@ -137,7 +137,7 @@ function jourPassesOuverts(){ // les jours passés sont considérés comme ouver
  for(let n=1;n<lim;n++)ouv.add(n);sauver();
 }
 const typeJour=n=>(JOURS[n]||ATTENTE);
-const srcPhoto=(n,j)=>j.src||'photos/'+n+'.jpg', srcVideo=(n,j)=>j.src||'videos/'+n+'.mp4';
+const srcPhoto=(n,j)=>j.src||'photos/'+n+'.jpg', srcVideo=(n,j)=>j.src||'vidéos/'+n+'.mp4';
 const ICONE_LETTRE='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
 const BADGE={msg:ICONE_LETTRE,photo:'Photo',video:'Vidéo',lien:'Lien',bon:'Bon'};
 
