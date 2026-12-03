@@ -78,7 +78,6 @@ label.sp{margin-top:6px;font-weight:700;border-top:1px dashed #4a3a3255;padding-
 <div class="voile" id="voile"><div class="carte" id="carte"></div></div>
 <div class="voile" id="conf"><div class="carte" id="confc"></div></div>
 
-<footer><button id="apercu">Mode aperçu</button><button id="reset">Réinitialiser les cases</button></footer>
 
 <script>
 const NOEUD='<svg viewBox="0 0 100 100"><g fill="none" stroke="#8d5b52" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M50 24C44 12 28 6 18 12 10 18 16 28 28 26 38 24 46 22 50 24"/><path d="M49 26C47 40 36 44 38 56 40 66 31 66 32 76 33 84 40 84 38 90"/><g transform="translate(100 0) scale(-1 1)"><path d="M50 24C44 12 28 6 18 12 10 18 16 28 28 26 38 24 46 22 50 24"/><path d="M49 26C47 40 36 44 38 56 40 66 31 66 32 76 33 84 40 84 38 90"/></g><path d="M46 21C49 25 51 23 54 27M46 27C49 23 51 25 54 21"/></g></svg>';
@@ -89,6 +88,7 @@ const DECO=['<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 6 6.4.7-4.8 4.4 1.4 6
  '<svg viewBox="0 0 24 24"><path d="M4 20c2-9 5-15 14-17-2 5-2 10 2 17z"/><circle cx="18.5" cy="3.5" r="2.2"/><rect x="3" y="19" width="18" height="3" rx="1.5"/></svg>'];
 /* =================== À PERSONNALISER =================== */
 const ANNEE=2026, CLE='avent_2026_ouvertes', EMAIL='lisonurli21@gmail.com';
+const MODE_APERCU=false; // true = bouton "Mode aperçu" visible (pour toi) / false = version pour elle
 const COULEURS=['#f2c7b8','#c9dcc4','#f4dc9a','#bcd4e6','#e6d3e8','#f7e3c0'];
 
 /* type: msg | photo | video | lien | bon
@@ -268,8 +268,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){conf.classList.remo
 jourPassesOuverts();maj();
 
 
+/* ===== MODE APERÇU : s'active uniquement avec MODE_APERCU=true tout en haut ===== */
+if(MODE_APERCU){
+ const f=document.createElement('footer');
+ f.innerHTML='<button id="apercu">Mode aperçu</button><button id="reset">Réinitialiser les cases</button>';
+ document.body.appendChild(f);
 $('apercu').onclick=e=>{apercu=!apercu;tmp=new Set();e.target.classList.toggle('on',apercu);e.target.textContent=apercu?'Quitter l’aperçu':'Mode aperçu';if(!apercu)jourPassesOuverts();maj()};
 $('reset').onclick=()=>{if(apercu)tmp=new Set();else{ouv=new Set();sauver();jourPassesOuverts()}maj()};
+}
 </script>
 </body>
 </html>
