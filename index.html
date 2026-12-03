@@ -167,13 +167,13 @@ function afficher(n){
  let h='<button class="x" aria-label="Fermer">×</button><div class="date"><span class="dj">'+n+' décembre</span> • <span class="jr">J-'+(25-n)+'</span></div>';
  if(j.titre)h+='<h2>'+esc(j.titre)+'</h2>';
  if(j.type==='photo')h+='<div id="med"><img src="'+esc(srcPhoto(n,j))+'" alt=""></div>';
- if(j.type==='video')h+='<div id="med"><video src="'+esc(srcVideo(n,j))+'" controls playsinline></video></div>';
+ if(j.type==='video')h+='<div id="med"><video controls playsinline>'+(j.src?[j.src]:['videos/'+n+'.mp4','vidéos/'+n+'.mp4']).map(u=>'<source src="'+esc(u)+'">').join('')+'</video></div>';
  if(j.texte)h+='<div class="lettre">'+esc(j.texte)+'</div>';
  if(j.type==='lien'||(j.type==='video'&&j.url))h+='<a class="btn v" target="_blank" rel="noopener" href="'+esc(j.url)+'">'+esc(j.bouton||'Ouvrir le lien')+'</a>';
  if(j.type==='bon')h+=formBon(j);
  carte.innerHTML=h;voile.classList.add('on');
  carte.querySelector('.x').onclick=fermer;
- const m=$('med');if(m){const el=m.firstChild;el.onerror=()=>{m.innerHTML='<p class="note">(le fichier arrive bientôt)</p>'}}
+ const m=$('med');if(m){const el=m.querySelector('img')||m.querySelector('source:last-of-type');el.onerror=()=>{m.innerHTML='<p class="note">(le fichier arrive bientôt)</p>'}}
  if(j.type==='bon')brancher(n,j);
 }
 function calHtml(){return '<div class="calnav"><button type="button" class="btn" id="pm" aria-label="Mois précédent">‹</button><span id="mois"></span><button type="button" class="btn" id="nm" aria-label="Mois suivant">›</button></div><div class="cal" id="cal"></div>'}
