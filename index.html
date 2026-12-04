@@ -106,7 +106,7 @@ const JOURS={
  {nom:"Les snacks",options:["Concombres","Carottes","Tomates cerises","Sauce yaourt","Popcorn","Pizza","Minis pizzas","Mozza sticks","Raisins","Frites de patates douces",{l:"Bonbons",precise:true},{l:"Chocolats",precise:true}],autre:true}]},
 4:{type:"video",texte:"« Hola muchachos! » - Camille Jacquet, 13 avril 2025"},
 5:{type:"lien",titre:"Pourquoi pas?",texte:"Très random, je te l'accorde, mais j'espère que ça t'amusera...",url:"https://vm.tiktok.com/ZGd4kRcbp/",bouton:"Voir la vidéo"},
-6:{type:"photo",src:"photos/6.jpg",texte:"Simplement parce qu'on est trop belles sur cette photo (j'ai choisi ta préférée ;)), et parce que j'ai hâte de pouvoir ravoir un bisou"},
+6:{type:"photo",texte:"Simplement parce qu'on est trop belles sur cette photo (j'ai choisi ta préférée ;)), et parce que j'ai hâte de pouvoir ravoir un bisou"},
 9:{type:"bon",titre:"Repas date à l’appart",texte:"Je cuisine, tu choisis le menu.",modeDate:"multiple",
    groupes:[{nom:"Au menu",options:["Risotto safran","Lasagnes","Salade de chou","Soupe grilled cheese","Poulet frit","Gnocchis crème champignons & parmesan","Saumon laqué miel-soja & légumes rôtis"],autre:true}]},
 13:{type:"bon",titre:"Brunch",texte:"Un brunch à la maison, composé par toi.",modeDate:"multiple",
@@ -117,7 +117,7 @@ const JOURS={
  groupes:[{nom:"Idées",options:["Idée 1","Idée 2","Idée 3"],autre:true}]}
 };
 /* Cases à compléter : type de chaque jour (photo -> photos/N.jpg, video -> vidéos/N.mp4). Remplace le texte "(à écrire)". */
-const PLAN={6:"photo",7:"msg",8:"video",10:"lien",11:"photo",12:"msg",14:"video",15:"photo",16:"lien",18:"msg",19:"photo",20:"video",22:"lien",23:"photo",24:"msg"};
+const PLAN={7:"msg",8:"video",10:"lien",11:"photo",12:"msg",14:"video",15:"photo",16:"lien",18:"msg",19:"photo",20:"video",22:"lien",23:"photo",24:"msg"};
 for(const n in PLAN)JOURS[n]=Object.assign({type:PLAN[n],texte:"(à écrire)"},PLAN[n]==="lien"?{url:"https://www.tiktok.com/",bouton:"Voir la vidéo"}:{});
 const ATTENTE={type:"msg",texte:"Cette case se prépare encore…\nUn peu de patience, il y a quelque chose de doux qui arrive."};
 /* ======================================================= */
