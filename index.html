@@ -18,6 +18,8 @@ header p{font:500 1.6rem var(--hand);margin:4px 0 0;opacity:.75}
 .fond{color:var(--trait);position:absolute;inset:0;background:#fffaf0 center/cover;border:3px solid var(--trait);border-radius:8px 12px 9px 11px;display:grid;place-items:center;text-align:center;box-shadow:3px 4px 0 #4a3a3226;font:700 1.7rem var(--hand);overflow:hidden}
 .fond b{background:#fffaf0e6;border:2px solid var(--trait);border-radius:8px;padding:4px 10px;transform:rotate(-3deg);display:inline-flex;align-items:center;justify-content:center}
 .fond svg.sym{width:100%;height:100%;display:block}
+.fond video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:transparent}
+.fond .play{position:absolute;left:50%;top:50%;width:44%;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(2px 3px 0 #4a3a3240)}
 .porte{position:absolute;top:0;bottom:0;width:50%;background:var(--c);border:3px solid var(--trait);transition:transform .9s cubic-bezier(.4,.1,.2,1);backface-visibility:hidden}
 .porte.g{left:0;transform-origin:left center;border-radius:8px 0 0 11px;border-right-width:1.5px}
 .porte.d{right:0;transform-origin:right center;border-radius:0 12px 9px 0;border-left-width:1.5px}
@@ -89,6 +91,7 @@ const DECO=['<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 6 6.4.7-4.8 4.4 1.4 6
  '<svg viewBox="0 0 24 24"><path d="M4 20c2-9 5-15 14-17-2 5-2 10 2 17z"/><circle cx="18.5" cy="3.5" r="2.2"/><rect x="3" y="19" width="18" height="3" rx="1.5"/></svg>'];
 /* =================== À PERSONNALISER =================== */
 const ANNEE=2026, CLE='avent_2026_ouvertes', EMAIL='lisonurli21@gmail.com';
+const SYMBOLE_TIKTOK='A'; // symbole des cases "lien" : 'A' = téléphone + note, 'B' = pochette de disque, 'C' = carte "À voir"
 const MODE_APERCU=false; // true = bouton "Mode aperçu" visible (pour toi) / false = version pour elle
 const COULEURS=['#f2c7b8','#c9dcc4','#f4dc9a','#bcd4e6','#e6d3e8','#f7e3c0'];
 
@@ -138,7 +141,15 @@ function jourPassesOuverts(){ // les jours passés sont considérés comme ouver
  for(let n=1;n<lim;n++)ouv.add(n);sauver();
 }
 const typeJour=n=>(JOURS[n]||ATTENTE);
-const srcPhoto=(n,j)=>j.src||'photos/'+n+'.jpg', srcVideo=(n,j)=>j.src||'vidéos/'+n+'.mp4';
+const EXT_PHOTO=['jpg','jpeg','png','webp','JPG','JPEG','PNG'], cachePhoto={};
+function trouverPhoto(n,j,cb){ // essaie photos/N.jpg, puis .jpeg, .png, .webp… et renvoie l'adresse trouvée (ou null)
+ if(n in cachePhoto){cb(cachePhoto[n]);return}
+ const l=j.src?[j.src]:EXT_PHOTO.map(e=>'photos/'+n+'.'+e);
+ const essai=i=>{
+  if(i>=l.length){cachePhoto[n]=null;cb(null);return}
+  const im=new Image();im.onload=()=>{cachePhoto[n]=im.src;cb(im.src)};im.onerror=()=>essai(i+1);im.src=l[i]};
+ essai(0);
+}
 
 const K_SYM='#4a3a32',FT_SYM='font-family="Caveat,\'Segoe Print\',\'Bradley Hand\',cursive" font-weight="700" text-anchor="middle"';
 const RF_SYM='<defs><filter id="rSym" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>';
@@ -185,7 +196,50 @@ const ICONE_LETTRE='<svg class="sym" viewBox="0 0 90 120">'+RF_SYM
  +'<path d="M6 112L40 82M84 112L50 82M6 60L45 90L84 60" fill="none" stroke="'+K_SYM+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
  +heartSym(45,87.5,1.25,'#d9566c')+sparkSym(78,16,.9,'#d9566c')+sparkSym(9,30,.8,'#d9566c')+'</svg>';
 
-const BADGE={msg:ICONE_LETTRE,photo:'Photo',video:'Vidéo',lien:'Lien',bon:ICONE_BON_9A1};
+const noteSym=(x,y,s,c)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M2 9V-14C7-12 12-9 12-3" fill="none" stroke="'+K_SYM+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-3" cy="10" rx="6.5" ry="5" transform="rotate(-20 -3 10)" fill="'+c+'" stroke="'+K_SYM+'" stroke-width="2.4"/></g>';
+
+/* Symbole TikTok A : un téléphone avec une note de musique */
+const ICONE_TIKTOK_A='<svg class="sym" viewBox="0 0 90 120">'+RF_SYM
+ +shadowSym('M22 8H68V108H22Z')
+ +'<rect x="22" y="8" width="46" height="100" rx="9" fill="#e6d3e8" '+stSym+' '+fSym+'/>'
+ +'<rect x="27" y="19" width="36" height="72" rx="3" fill="#fffaf0" stroke="'+K_SYM+'" stroke-width="1.6"/>'
+ +'<path d="M40 13.5H50" stroke="'+K_SYM+'" stroke-width="2" stroke-linecap="round"/><circle cx="45" cy="99" r="3" fill="none" stroke="'+K_SYM+'" stroke-width="1.6"/>'
+ +noteSym(41,55,1.3,'#d9566c')
+ +heartSym(77,28,.95,'#d9566c',12)+heartSym(14,72,.7,'#d9566c',-15)+sparkSym(12,24,.9,'#d9566c')+sparkSym(79,84,.8,'#d9566c')+'</svg>';
+
+/* Symbole TikTok B : une pochette de disque */
+const ICONE_TIKTOK_B='<svg class="sym" viewBox="0 0 90 120">'+RF_SYM
+ +shadowSym('M8 8H82V112H8Z')
+ +'<rect x="8" y="8" width="74" height="104" rx="5" fill="#f4dc9a" '+stSym+' '+fSym+'/>'
+ +'<rect x="14" y="14" width="62" height="92" rx="2" fill="none" stroke="'+K_SYM+'" stroke-width="1.1" stroke-dasharray="3 3" opacity=".5"/>'
+ +'<circle cx="45" cy="58" r="30" fill="#4a3a32" '+fSym+'/>'
+ +'<circle cx="45" cy="58" r="23" fill="none" stroke="#fffaf0" stroke-width="1" opacity=".35"/><circle cx="45" cy="58" r="17" fill="none" stroke="#fffaf0" stroke-width="1" opacity=".35"/>'
+ +'<circle cx="45" cy="58" r="11" fill="#f2c7b8" stroke="'+K_SYM+'" stroke-width="1.6"/>'
+ +noteSym(44,57,.55,'#d9566c')
+ +'<path d="M22 44C25 36 31 31 39 29" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" opacity=".6"/>'
+ +heartSym(23,22,.8,'#d9566c',-10)+heartSym(68,98,.8,'#d9566c',15)+sparkSym(70,22,.8,'#d9566c')+'</svg>';
+
+/* Symbole TikTok C : une petite carte "À voir" */
+const ICONE_TIKTOK_C='<svg class="sym" viewBox="0 0 90 120">'+RF_SYM
+ +shadowSym('M8 6H82V114H8Z')
+ +'<rect x="8" y="6" width="74" height="108" rx="8" fill="#e6d3e8" '+stSym+' '+fSym+'/>'
+ +'<rect x="14" y="12" width="62" height="96" rx="4" fill="none" stroke="#8b5fa0" stroke-width="1.2"/>'
+ +'<text x="45" y="52" font-size="30" textLength="50" lengthAdjust="spacingAndGlyphs" fill="'+K_SYM+'" '+FT_SYM+' transform="rotate(-3 45 45)">À voir</text>'
+ +noteSym(43,82,1.35,'#d9566c')
+ +heartSym(23,24,.9,'#d9566c')+heartSym(67,96,.9,'#d9566c',180)+sparkSym(70,26,.7,'#8b5fa0')+'</svg>';
+
+/* Symbole vidéo de secours (quand le fichier n'est pas trouvé) : un clap de cinéma */
+const ICONE_VIDEO='<svg class="sym" viewBox="0 0 90 120">'+RF_SYM
+ +shadowSym('M8 40H82V100H8Z')
+ +'<rect x="8" y="40" width="74" height="60" rx="4" fill="#bcd4e6" '+stSym+' '+fSym+'/>'
+ +'<rect x="8" y="22" width="74" height="16" rx="3" fill="#fffaf0" '+stSym+' '+fSym+'/>'
+ +'<path d="M22 22L16 38M38 22L32 38M54 22L48 38M70 22L64 38" stroke="'+K_SYM+'" stroke-width="3" stroke-linecap="round"/>'
+ +'<path d="M37 56L61 70L37 84Z" fill="#fffaf0" '+stSym+' '+fSym+'/>'
+ +heartSym(74,12,.8,'#d9566c',10)+sparkSym(14,12,.8,'#d9566c')+'</svg>';
+
+const PLAY='<svg class="play" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#fffaf0" stroke="'+K_SYM+'" stroke-width="3"/><path d="M24 18L44 30L24 42Z" fill="#d9566c" stroke="'+K_SYM+'" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+
+const BADGE={msg:ICONE_LETTRE,photo:'Photo',video:ICONE_VIDEO,lien:({A:ICONE_TIKTOK_A,B:ICONE_TIKTOK_B,C:ICONE_TIKTOK_C})[SYMBOLE_TIKTOK]||ICONE_TIKTOK_A,bon:ICONE_BON_9A1};
 
 for(let n=1;n<=24;n++){
  const c=document.createElement('div'),pos=(n*3+Math.floor(n/4))%4; // 0 haut-g, 1 haut-d, 2 bas-g, 3 bas-d
@@ -199,9 +253,18 @@ function vignette(n,c){
  const f=c.firstChild;f.style.backgroundImage='';
  if(!etat().has(n)){f.innerHTML='';return}
  const j=typeJour(n);
- if(j.type==='msg'||j.type==='bon'){f.innerHTML=BADGE[j.type];return}
+ if(j.type==='msg'||j.type==='bon'||j.type==='lien'){f.innerHTML=BADGE[j.type];return}
+ if(j.type==='video'){ // aperçu = première image de la vidéo + bouton play
+  const v=document.createElement('video');
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='metadata';
+  v.setAttribute('muted','');v.setAttribute('playsinline','');v.tabIndex=-1;
+  const urls=j.src?[j.src]:['videos/'+n+'.mp4','vidéos/'+n+'.mp4'];
+  urls.forEach(u=>{const so=document.createElement('source');so.src=u+'#t=0.1';v.appendChild(so)});
+  v.lastChild.addEventListener('error',()=>{if(etat().has(n))f.innerHTML=BADGE.video});
+  f.innerHTML='';f.appendChild(v);f.insertAdjacentHTML('beforeend',PLAY);
+  return}
  f.innerHTML='<b>'+BADGE[j.type]+'</b>';
- if(j.type==='photo'){const im=new Image();im.onload=()=>{if(etat().has(n)){f.style.backgroundImage='url("'+im.src+'")';f.innerHTML=''}};im.src=srcPhoto(n,j)}
+ if(j.type==='photo')trouverPhoto(n,j,u=>{if(u&&etat().has(n)){f.style.backgroundImage='url("'+u+'")';f.innerHTML=''}});
 }
 function maj(){[...grille.children].forEach((c,i)=>{const n=i+1;c.classList.toggle('ouverte',etat().has(n));if(!etat().has(n))c.classList.remove('anim');c.classList.toggle('verrou',n>jourMax());vignette(n,c)})}
 function cliquer(n,c){
@@ -214,14 +277,16 @@ function afficher(n){
  const j=typeJour(n);
  let h='<button class="x" aria-label="Fermer">×</button><div class="date"><span class="dj">'+n+' décembre</span> • <span class="jr">J-'+(25-n)+'</span></div>';
  if(j.titre)h+='<h2>'+esc(j.titre)+'</h2>';
- if(j.type==='photo')h+='<div id="med"><img src="'+esc(srcPhoto(n,j))+'" alt=""></div>';
+ if(j.type==='photo')h+='<div id="med"></div>';
  if(j.type==='video')h+='<div id="med"><video controls playsinline>'+(j.src?[j.src]:['videos/'+n+'.mp4','vidéos/'+n+'.mp4']).map(u=>'<source src="'+esc(u)+'">').join('')+'</video></div>';
  if(j.texte)h+='<div class="lettre">'+esc(j.texte)+'</div>';
  if(j.type==='lien'||(j.type==='video'&&j.url))h+='<a class="btn v" target="_blank" rel="noopener" href="'+esc(j.url)+'">'+esc(j.bouton||'Ouvrir le lien')+'</a>';
  if(j.type==='bon')h+=formBon(j);
- carte.innerHTML=h;voile.classList.add('on');
+ carte.innerHTML=h;carte.dataset.n=n;voile.classList.add('on');
  carte.querySelector('.x').onclick=fermer;
- const m=$('med');if(m){const el=m.querySelector('img')||m.querySelector('source:last-of-type');el.onerror=()=>{m.innerHTML='<p class="note">(le fichier arrive bientôt)</p>'}}
+ const m=$('med');
+ if(m&&j.type==='photo')trouverPhoto(n,j,u=>{if(carte.dataset.n==n&&$('med'))$('med').innerHTML=u?'<img src="'+esc(u)+'" alt="">':'<p class="note">(le fichier arrive bientôt)</p>'});
+ else if(m){const el=m.querySelector('source:last-of-type');if(el)el.onerror=()=>{m.innerHTML='<p class="note">(le fichier arrive bientôt)</p>'}}
  if(j.type==='bon')brancher(n,j);
 }
 function calHtml(){return '<div class="calnav"><button type="button" class="btn" id="pm" aria-label="Mois précédent">‹</button><span id="mois"></span><button type="button" class="btn" id="nm" aria-label="Mois suivant">›</button></div><div class="cal" id="cal"></div>'}
