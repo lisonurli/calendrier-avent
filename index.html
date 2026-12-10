@@ -114,6 +114,7 @@ const JOURS={
 9:{type:"bon",titre:"Repas date à l’appart",texte:"Je cuisine, tu choisis le menu.",modeDate:"multiple",
    groupes:[{nom:"Au menu",options:["Risotto au safran","Lasagnes","Salade de chou","Soupe grilled cheese","Poulet frit et frites de patates douces", "Saumon laqué miel-soja & légumes rôtis", "Gnocchis maison à la sauce tomate et basilic"],autre:true}]},
 10:{type:"video",texte:"Petit souvenir d'une énième vidéo « au menu ce soiiiirrr », avec une super régalade"},
+11:{type:"video",boucle:true,texte:"Joyeux Noeeeelll - Silvia"},
 13:{type:"bon",titre:"Brunch",texte:"Un brunch à la maison, composé par toi.",modeDate:"multiple",
  groupes:[{nom:"Ce que tu veux dedans",options:["Avocat","Toasts","Pancakes","Nutella","Fraises","Framboises","Crème chantilly","Myrtilles","Banane","Bacon grillé","Saumon fumé","Yaourt","Sirop d’érable","Sucre"],autre:true}]},
 17:{type:"bon",titre:"Restos",texte:"Un resto, c’est moi qui invite. (à compléter)",modeDate:"unique",
@@ -122,13 +123,13 @@ const JOURS={
  groupes:[{nom:"Idées",options:["Idée 1","Idée 2","Idée 3"],autre:true}]}
 };
 /* Cases à compléter : type de chaque jour (photo -> photos/N.jpg, video -> vidéos/N.mp4). Remplace le texte "(à écrire)". */
-const PLAN={11:"photo",12:"msg",14:"video",15:"photo",16:"lien",18:"msg",19:"photo",20:"video",22:"lien",23:"photo",24:"msg"};
+const PLAN={12:"msg",14:"video",15:"photo",16:"lien",18:"msg",19:"photo",20:"video",22:"lien",23:"photo",24:"msg"};
 for(const n in PLAN)JOURS[n]=Object.assign({type:PLAN[n],texte:"(à écrire)"},PLAN[n]==="lien"?{url:"https://www.tiktok.com/",bouton:"Voir la vidéo"}:{});
 const ATTENTE={type:"msg",texte:"Cette case se prépare encore…\nUn peu de patience, il y a quelque chose de doux qui arrive."};
 /* ======================================================= */
 
 const $=id=>document.getElementById(id), grille=$('grille'), voile=$('voile'), carte=$('carte'), conf=$('conf'), confc=$('confc');
-let apercu=false, ouv=new Set(), tmp=new Set();
+let apercu=true, ouv=new Set(), tmp=new Set();
 try{(JSON.parse(localStorage.getItem(CLE))||[]).forEach(n=>ouv.add(n))}catch(e){}
 const etat=()=>apercu?tmp:ouv;
 const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify([...ouv]))}catch(e){}};
@@ -279,12 +280,13 @@ function afficher(n){
  let h='<button class="x" aria-label="Fermer">×</button><div class="date"><span class="dj">'+n+' décembre</span> • <span class="jr">J-'+(25-n)+'</span></div>';
  if(j.titre)h+='<h2>'+esc(j.titre)+'</h2>';
  if(j.type==='photo')h+='<div id="med"></div>';
- if(j.type==='video')h+='<div id="med"><video controls playsinline>'+(j.src?[j.src]:['videos/'+n+'.mp4','vidéos/'+n+'.mp4']).map(u=>'<source src="'+esc(u)+'">').join('')+'</video></div>';
+ if(j.type==='video')h+='<div id="med"><video '+(j.boucle?'loop':'controls')+' playsinline>'+(j.src?[j.src]:['videos/'+n+'.mp4','vidéos/'+n+'.mp4']).map(u=>'<source src="'+esc(u)+'">').join('')+'</video></div>';
  if(j.texte)h+='<div class="lettre">'+esc(j.texte)+'</div>';
  if(j.type==='lien'||(j.type==='video'&&j.url))h+='<a class="btn v" target="_blank" rel="noopener" href="'+esc(j.url)+'">'+esc(j.bouton||'Ouvrir le lien')+'</a>';
  if(j.type==='bon')h+=formBon(j);
  carte.innerHTML=h;carte.dataset.n=n;voile.classList.add('on');
  carte.querySelector('.x').onclick=fermer;
+ if(j.boucle){const v=carte.querySelector('video');v.play().catch(()=>v.controls=true);v.onclick=()=>v.paused?v.play():v.pause();}
  const m=$('med');
  if(m&&j.type==='photo')trouverPhoto(n,j,u=>{if(carte.dataset.n==n&&$('med'))$('med').innerHTML=u?'<img src="'+esc(u)+'" alt="">':'<p class="note">(le fichier arrive bientôt)</p>'});
  else if(m){const el=m.querySelector('source:last-of-type');if(el)el.onerror=()=>{m.innerHTML='<p class="note">(le fichier arrive bientôt)</p>'}}
