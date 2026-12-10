@@ -254,7 +254,7 @@ function vignette(n,c){
   const urls=j.src?[j.src]:['videos/'+n+'.mp4','vidéos/'+n+'.mp4'];
   urls.forEach(u=>{const so=document.createElement('source');so.src=u+'#t=0.1';v.appendChild(so)});
   v.lastChild.addEventListener('error',()=>{if(etat().has(n))f.innerHTML=BADGE.video});
-  f.innerHTML='';f.appendChild(v);f.insertAdjacentHTML('beforeend',PLAY);
+  f.innerHTML='';f.appendChild(v);if(!j.boucle)f.insertAdjacentHTML('beforeend',PLAY);
   return}
  f.innerHTML='<b>'+BADGE[j.type]+'</b>';
  if(j.type==='photo')trouverPhoto(n,j,u=>{if(u&&etat().has(n)){f.style.backgroundImage='url("'+u+'")';f.innerHTML=''}});
