@@ -129,7 +129,7 @@ const ATTENTE={type:"msg",texte:"Cette case se prépare encore…\nUn peu de pat
 /* ======================================================= */
 
 const $=id=>document.getElementById(id), grille=$('grille'), voile=$('voile'), carte=$('carte'), conf=$('conf'), confc=$('confc');
-let apercu=true, ouv=new Set(), tmp=new Set();
+let apercu=false, ouv=new Set(), tmp=new Set();
 try{(JSON.parse(localStorage.getItem(CLE))||[]).forEach(n=>ouv.add(n))}catch(e){}
 const etat=()=>apercu?tmp:ouv;
 const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify([...ouv]))}catch(e){}};
