@@ -115,15 +115,16 @@ const JOURS={
    groupes:[{nom:"Au menu",options:["Risotto au safran","Lasagnes","Salade de chou","Soupe grilled cheese","Poulet frit et frites de patates douces", "Saumon laqué miel-soja & légumes rôtis", "Gnocchis maison à la sauce tomate et basilic"],autre:true}]},
 10:{type:"video",texte:"Petit souvenir d'une énième vidéo « au menu ce soiiiirrr », avec une super régalade"},
 11:{type:"video",boucle:true,texte:"Joyeux Noeeeelll - Silvia"},
-13:{type:"bon",titre:"Brunch",texte:"Un brunch à la maison, composé par toi.",modeDate:"multiple",
+12:{type:"bon",titre:"Brunch",texte:"Un brunch à la maison, composé par toi.",modeDate:"multiple",
  groupes:[{nom:"Ce que tu veux dedans",options:["Avocat","Toasts","Pancakes","Nutella","Fraises","Framboises","Crème chantilly","Myrtilles","Banane","Bacon grillé","Saumon fumé","Yaourt","Sirop d’érable","Sucre"],autre:true}]},
+13:{type:"video",texte:"Juste pcq cette vidéo est mimi (même si je ressemble à rien lol)"},
 17:{type:"bon",titre:"Restos",texte:"Un resto, c’est moi qui invite. (à compléter)",modeDate:"unique",
  groupes:[{nom:"Où ?",options:["Resto 1","Resto 2","Resto 3"],autre:true}]},
 21:{type:"bon",titre:"Date",texte:"Une sortie rien que nous deux. (à compléter)",modeDate:"multiple",
  groupes:[{nom:"Idées",options:["Idée 1","Idée 2","Idée 3"],autre:true}]}
 };
 /* Cases à compléter : type de chaque jour (photo -> photos/N.jpg, video -> vidéos/N.mp4). Remplace le texte "(à écrire)". */
-const PLAN={12:"msg",14:"video",15:"photo",16:"lien",18:"msg",19:"photo",20:"video",22:"lien",23:"photo",24:"msg"};
+const PLAN={14:"video",15:"photo",16:"lien",18:"msg",19:"photo",20:"video",22:"lien",23:"photo",24:"msg"};
 for(const n in PLAN)JOURS[n]=Object.assign({type:PLAN[n],texte:"(à écrire)"},PLAN[n]==="lien"?{url:"https://www.tiktok.com/",bouton:"Voir la vidéo"}:{});
 const ATTENTE={type:"msg",texte:"Cette case se prépare encore…\nUn peu de patience, il y a quelque chose de doux qui arrive."};
 /* ======================================================= */
